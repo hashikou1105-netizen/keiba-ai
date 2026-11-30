@@ -14,7 +14,7 @@ def fetch(url):
     for attempt in range(1, 6):
         try:
             response = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
-            response.encoding = "EUC-JP"
+            response.encoding = response.apparent_encoding   # 2026年秋から UTF-8 になった
             return response
         except requests.exceptions.RequestException as e:
             wait = attempt * 20    # 20秒、40秒、60秒…と、だんだん長く待つ
